@@ -51,11 +51,17 @@ Turn on backups: the database's **Backups** tab, add a schedule (daily is fine),
 The app's ID is the last part of its page URL in Coolify. With your own `deploy` token:
 
 ```bash
-curl -H "Authorization: Bearer $COOLIFY_TOKEN" \
+curl -X POST -H "Authorization: Bearer $COOLIFY_TOKEN" \
   "https://server.asumics.online/api/v1/deploy?uuid=<app-id>"
 ```
 
 In GitHub Actions, put the token in a repo secret (`COOLIFY_TOKEN`), never in the workflow file.
+
+Tokens contain a `|`. In a `.env` file, put quotes around the token, or the shell runs its second half as a command and prints it.
+
+## Files the app needs but the repo can't hold
+
+Licensed data and model weights stay out of the repo and the image. Add a directory mount under the app's **Persistent Storage**, with the server folder `/data/coolify/applications/<app-id>/data` and a path in the container such as `/app/data`. Ask Joseph to copy the files in over SSH. The user your Dockerfile runs as must own the folder if the app writes there.
 
 ## When it breaks
 
@@ -94,3 +100,4 @@ Add a row when your app goes live, as a PR here.
 | Date | Group | What | Address | Notes |
 | --- | --- | --- | --- | --- |
 | 19 Dec 2026 | SE Company A | Twɛn, a clinic queue: web app, API, SMS worker and PostgreSQL | https://se-a-twen.asumics.online | Docker Compose build pack, [`deploy/compose.coolify.yaml`](https://github.com/ASU-MICS-2028/se-company-a-capstone/blob/coolify-deploy/deploy/compose.coolify.yaml). Coolify makes the passwords (`SERVICE_PASSWORD_*`). The first deploy took 164 s, then hit error `1000` until its DNS record was deleted. |
+| 19 Dec 2026 | NLP Group 1 | What Did My MP Say?: a Streamlit app with a search index, a reranker and a voice model on the CPU | https://nlp1-mp.asumics.online | [`Dockerfile`](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/blob/main/Dockerfile), with 678 MB of licensed data on a directory mount. 3 GB limit, because it peaks at 2.7 GB with voice. The first build took 562 s. The first visit after a deploy takes about a minute while the data loads. |
