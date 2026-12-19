@@ -8,6 +8,7 @@ Prompts to paste into Claude Code (or any coding assistant) for the jobs every g
 | Before the presentation | [slide-deck.md](slide-deck.md) | Builds a story-led .pptx with its own palette, animations made in Remotion, speaker notes and a Q&A prep sheet, with every number traced to a file |
 | Results are final, before hand-in | [simplification.md](simplification.md) | Cuts dead code and makes the rest plain enough to explain in a viva, then proves no reported number changed |
 | End of the project | [final-readme.md](final-readme.md) | Turns the repo README into the project's front page: animations from the deck, pipeline and team diagrams, results, how to run it |
+| Your app needs to be online | [deploy-on-coolify.md](deploy-on-coolify.md) | How to get into the class Coolify, the house rules for the shared server, deploying an app and a database, and a prompt that makes your repo deployable |
 | Anything written | [WRITING.md](WRITING.md) | The plain-English rules the other playbooks point to |
 
 ## How to use one
