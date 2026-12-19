@@ -17,6 +17,7 @@ Everyone shares one app server (4 CPU, 8 GB RAM), so the rules below are there t
 - Secrets go in Coolify's environment variables, never in the repo.
 - Databases never get a public port. Your app reaches them over Coolify's internal network.
 - Addresses are one level deep: `nlp1-api.asumics.online` works, `api.nlp1.asumics.online` doesn't (Cloudflare's free certificate only covers one level).
+- Don't add DNS records for your app. The wildcard `*.asumics.online` already covers it.
 - Delete apps and databases you've finished with.
 
 ## Deploying an app
@@ -29,7 +30,7 @@ Everyone shares one app server (4 CPU, 8 GB RAM), so the rules below are there t
 4. Build pack:
    - **Dockerfile** if the repo has one. This is the most predictable.
    - **Nixpacks** if it doesn't. Coolify works out how to build it.
-   - **Docker Compose** if you run several services together.
+   - **Docker Compose** if you run several services together. Publish no ports in that file (the server's 80 and 443 belong to the proxy), and give each service its own `mem_limit`.
 5. **Ports Exposes:** the port your app listens on (e.g. `3000`, `8000`). Your app must listen on `0.0.0.0`, not `127.0.0.1`, or the proxy can't reach it.
 6. **Domains:** `https://<name>.asumics.online`. Use something with your group in it so names don't clash.
 7. **Environment Variables:** add your keys and settings here. Tick "Build variable" only for values the build step needs.
@@ -63,6 +64,7 @@ In GitHub Actions, put the token in a repo secret (`COOLIFY_TOKEN`), never in th
 | `503` or "no available server" | Wrong port in Ports Exposes, the app listens on `127.0.0.1`, or the container crashed. Check the app's **Logs** tab. |
 | Container restarts, exit code `137` | It ran out of memory. Fix the leak, or raise the limit a little and say so in the group chat. |
 | Cloudflare error `526` on a new address | The certificate isn't issued yet. Wait a minute and redeploy. |
+| Cloudflare error `1000` | Your address has its own DNS record pointing at a Cloudflare address, so it skips the wildcard. Coolify can make one by itself if automatic DNS is on. Ask Joseph to delete the record and check that automatic DNS is off. |
 | Still stuck | Post the address and a screenshot of the log in the group chat. |
 
 ## Prompt: make your repo deployable
@@ -90,3 +92,4 @@ Add a row when your app goes live, as a PR here.
 
 | Date | Group | What | Address | Notes |
 | --- | --- | --- | --- | --- |
+| 19 Dec 2026 | SE Company A | Twɛn, a clinic queue: web app, API, SMS worker and PostgreSQL | https://se-a-twen.asumics.online | Docker Compose build pack, [`deploy/compose.coolify.yaml`](https://github.com/ASU-MICS-2028/se-company-a-capstone/blob/coolify-deploy/deploy/compose.coolify.yaml). Coolify makes the passwords (`SERVICE_PASSWORD_*`). The first deploy took 164 s, then hit error `1000` until its DNS record was deleted. |
