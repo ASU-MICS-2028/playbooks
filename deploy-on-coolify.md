@@ -18,6 +18,7 @@ Everyone shares one app server (4 CPU, 8 GB RAM), so the rules below are there t
 - Databases never get a public port. Your app reaches them over Coolify's internal network.
 - Addresses are one level deep: `nlp1-api.asumics.online` works, `api.nlp1.asumics.online` doesn't (Cloudflare's free certificate only covers one level).
 - Don't add DNS records for your app. The wildcard `*.asumics.online` already covers it.
+- No model training on the server. Train on Colab or Kaggle and serve a small copy here: [serve-a-model.md](serve-a-model.md).
 - Delete apps and databases you've finished with.
 
 ## Deploying an app
