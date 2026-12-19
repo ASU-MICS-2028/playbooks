@@ -7,7 +7,7 @@ Prompts to paste into Claude Code (or any coding assistant) for the jobs every g
 | Day 1, before anyone writes code | [repo-setup.md](repo-setup.md) | Sets up the repo so tasks, decisions, results and AI use get written down as the work happens: issue and PR templates, generated indexes, a secrets check, CI |
 | Before the presentation | [slide-deck.md](slide-deck.md) | Builds a story-led .pptx with its own palette, animations made in Remotion, speaker notes and a Q&A prep sheet, with every number traced to a file |
 | Results are final, before hand-in | [simplification.md](simplification.md) | Cuts dead code and makes the rest plain enough to explain in a viva, then proves no reported number changed |
-| End of the project | [readme.md](readme.md) | Turns the repo README into the project's front page: animations from the deck, pipeline and team diagrams, results, how to run it |
+| End of the project | [final-readme.md](final-readme.md) | Turns the repo README into the project's front page: animations from the deck, pipeline and team diagrams, results, how to run it |
 | Anything written | [WRITING.md](WRITING.md) | The plain-English rules the other playbooks point to |
 
 ## How to use one
