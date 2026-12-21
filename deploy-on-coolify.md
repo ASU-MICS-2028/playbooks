@@ -93,11 +93,11 @@ Don't change how the app behaves. Keep the diff small.
 
 ---
 
-## Past deploys
+## What we've learned
 
-Add a row when your app goes live, as a PR here.
+Coolify lists every app and when it last deployed, so this isn't a log of deploys. Add a line, as a PR here, when a deploy hits something the next group could trip over, or when your setup is worth copying.
 
-| Date | Group | What | Address | Notes |
-| --- | --- | --- | --- | --- |
-| 19 Dec 2026 | SE Company A | Twɛn, a clinic queue: web app, API, SMS worker and PostgreSQL | https://se-a-twen.asumics.online | Docker Compose build pack, [`deploy/compose.coolify.yaml`](https://github.com/ASU-MICS-2028/se-company-a-capstone/blob/coolify-deploy/deploy/compose.coolify.yaml). Coolify makes the passwords (`SERVICE_PASSWORD_*`). The first deploy took 164 s, then hit error `1000` until its DNS record was deleted. |
-| 19 Dec 2026 | NLP Group 1 | What Did My MP Say?: a Streamlit app with a search index, a reranker and a voice model on the CPU | https://nlp1-mp.asumics.online | [`Dockerfile`](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/blob/main/Dockerfile), with 678 MB of licensed data on a directory mount. 3 GB limit, because it peaks at 2.7 GB with voice. The first build took 562 s. The first visit after a deploy takes about a minute while the data loads. |
+- **Several services in one app:** SE Company A's Twɛn (web app, API, SMS worker and PostgreSQL) runs on the Docker Compose build pack from [`deploy/compose.coolify.yaml`](https://github.com/ASU-MICS-2028/se-company-a-capstone/blob/coolify-deploy/deploy/compose.coolify.yaml). Coolify makes the passwords (`SERVICE_PASSWORD_*`). The first deploy took 164 s. (19 Dec 2026)
+- **Cloudflare error `1000` right after a first deploy:** Twɛn's address had its own DNS record, made by Coolify's automatic DNS, until it was deleted. See the table above. (19 Dec 2026)
+- **Large data and a model on the CPU:** NLP Group 1's What Did My MP Say? builds from a [`Dockerfile`](https://github.com/ASU-MICS-2028/nlp-group-1-capstone/blob/main/Dockerfile) and keeps 678 MB of licensed data on a directory mount, not in the image. It peaks at 2.7 GB with voice, so it has a 3 GB limit. The first build took 562 s, and the first visit after a deploy takes about a minute while the data loads. (19 Dec 2026)
+- **Deploy API needs `POST`:** a plain `GET` to `/api/v1/deploy` now returns `405`. The example above already uses `POST`; update any older scripts. (21 Dec 2026)
